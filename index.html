@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Космический Рейнджер ✨</title>
+    <style>
+        :root {
+            --neon1: #00f0ff;
+            --neon2: #ff00e6;
+            --neon3: #a8ff00;
+            --bg1: #05010f;
+            --bg2: #12002e;
+            --bg3: #001a3d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(ellipse at 50% 0%, var(--bg2) 0%, var(--bg1) 55%, var(--bg3) 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: background 1s ease;
+        }
+
+        .stars,
+        .stars2,
+        .stars3 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .stars {
+            background-image:
+                radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+                radial-gradient(1px 1px at 60% 70%, #fff, transparent),
+                radial-gradient(1px 1px at 80% 10%, #fff, transparent),
+                radial-gradient(1px 1px at 40% 90%, #fff, transparent),
+                radial-gradient(1px 1px at 10% 50%, #fff, transparent),
+                radial-gradient(1px 1px at 90% 50%, #fff, transparent);
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: twinkle 4s infinite alternate;
+        }
+
+        .stars2 {
+            background-image:
+                radial-gradient(2px 2px at 30% 20%, var(--neon1), transparent),
+                radial-gradient(2px 2px at 70% 60%, var(--neon2), transparent),
+                radial-gradient(2px 2px at 50% 40%, var(--neon3), transparent);
+            background-repeat: repeat;
+            background-size: 300px 300px;
+            animation: twinkle 6s infinite alternate, drift 60s linear infinite;
+        }
+
+        .stars3 {
+            background-image:
+                radial-gradient(3px 3px at 15% 80%, #fff, transparent),
+                radial-gradient(3px 3px at 85% 25%, var(--neon1), transparent);
+            background-repeat: repeat;
+            background-size: 400px 400px;
+            animation: twinkle 8s infinite alternate, drift 90s linear infinite reverse;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: .4
+            }
+
+            100% {
+                opacity: 1
+            }
+        }
+
+        @keyframes drift {
+            0% {
+                background-position: 0 0
+            }
+
+            100% {
+                background-position: 400px 400px
+            }
+        }
+
+        .game-wrap {
+            position: relative;
+            z-index: 5;
+            width: min(92vw, 720px);
+            height: min(92vh, 860px);
+            border-radius: 24px;
+            background: rgba(10, 0, 30, .55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 240, 255, .25);
+            box-shadow:
+                0 0 40px rgba(0, 240, 255, .25),
+                0 0 80px rgba(255, 0, 230, .15),
+                inset 0 0 60px rgba(0, 240, 255, .06);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: wrapGlow 6s ease-in-out infinite alternate;
+            transition: border-color .8s ease, box-shadow .8s ease;
+        }
+
+        @keyframes wrapGlow {
+            0% {
+                box-shadow: 0 0 40px rgba(0, 240, 255, .25), 0 0 80px rgba(255, 0, 230, .15), inset 0 0 60px rgba(0, 240, 255, .06);
+            }
+
+            100% {
+                box-shadow: 0 0 60px rgba(255, 0, 230, .35), 0 0 100px rgba(0, 240, 255, .25), inset 0 0 80px rgba(255, 0, 230, .08);
+            }
+        }
+
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            background: linear-gradient(90deg, rgba(0, 240, 255, .08), rgba(255, 0, 230, .08));
+            border-bottom: 1px solid rgba(0, 240, 255, .2);
+            position: relative;
+        }
+
+        .hud::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon1), var(--neon2), transparent);
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% {
+                transform: translateX(-100%)
+            }
+
+            100% {
+                transform: translateX(100%)
+            }
+        }
+
+        .logo {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--neon1), var(--neon2), var(--neon3));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(0, 240, 255, .5);
+            animation: hue 5s linear infinite;
+        }
+
+        @keyframes hue {
+            0% {
+                filter: hue-rotate(0deg)
+            }
+
+            100% {
+                filter: hue-rotate(360deg)
+            }
+        }
+
+        .stats {
+            display: flex;
+            gap: 10px;
+            font-weight: 700;
+            font-size: .9rem;
+            align-items: center;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 10px;
+            background: rgba(0, 240, 255, .08);
+            border: 1px solid rgba(0, 240, 255, .25);
+            box-shadow: 0 0 12px rgba(0, 240, 255, .15);
+            transition: all .3s;
+        }
+
+        .stat span.val {
+            color: var(--neon3);
+            text-shadow: 0 0 10px var(--neon3);
+            min-width: 2ch;
+            text-align: right;
+        }
+
+        .stat.lives span.val {
+            color: var(--neon2);
+            text-shadow: 0 0 10px var(--neon2);
+        }
+
+        .stat.level {
+            background: rgba(255, 215, 0, .1);
+            border-color: rgba(255, 215, 0, .4);
+            box-shadow: 0 0 14px rgba(255, 215, 0, .25);
+        }
+
+        .stat.level span.val {
+            color: #ffd700;
+            text-shadow: 0 0 10px #ffd700;
+        }
+
+        .level-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .level-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--neon3), var(--neon1), var(--neon2));
+            box-shadow: 0 0 12px var(--neon1);
+            transition: width .3s ease;
+        }
+
+        .playfield {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+            background: radial-gradient(circle at 50% 50%, rgba(5, 1, 15, .7), rgba(5, 1, 15, .92));
+            backdrop-filter: blur(6px);
+            z-index: 20;
+            transition: opacity .4s ease;
+        }
+
+        .overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .title {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, var(--neon1), var(--neon2), var(--neon3), var(--neon1));
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradShift 4s linear infinite;
+            text-shadow: 0 0 40px rgba(0, 240, 255, .3);
+            margin-bottom: 10px;
+        }
+
+        @keyframes gradShift {
+            0% {
+                background-position: 0% 50%
+            }
+
+            100% {
+                background-position: 300% 50%
+            }
+        }
+
+        .subtitle {
+            font-size: clamp(.85rem, 2vw, 1.05rem);
+            color: #b8d0ff;
+            letter-spacing: 1px;
+            margin-bottom: 22px;
+            line-height: 1.6;
+            max-width: 440px;
+        }
+
+        .subtitle em {
+            color: var(--neon3);
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        .subtitle small {
+            display: block;
+            margin-top: 8px;
+            font-size: .82rem;
+            color: #7a8fbf;
+        }
+
+        .btn {
+            position: relative;
+            padding: 15px 42px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #05010f;
+            background: linear-gradient(90deg, var(--neon1), var(--neon2));
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(0, 240, 255, .5), 0 0 50px rgba(255, 0, 230, .3);
+            transition: transform .2s, box-shadow .2s;
+            text-transform: uppercase;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent);
+            transition: left .5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 0 40px rgba(0, 240, 255, .8), 0 0 80px rgba(255, 0, 230, .5);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(.97);
+        }
+
+        .hint {
+            margin-top: 20px;
+            font-size: .8rem;
+            color: #7a8fbf;
+            letter-spacing: 1px;
+        }
+
+        .hint b {
+            color: var(--neon1);
+        }
+
+        .flash {
+            position: absolute;
+            inset: 0;
+            z-index: 15;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(255, 0, 230, .55), transparent 70%);
+            opacity: 0;
+            transition: opacity .15s;
+        }
+
+        .flash.active {
+            opacity: 1;
+        }
+
+        .final-score {
+            font-size: clamp(2.4rem, 8vw, 4.5rem);
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--neon3), var(--neon1));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 40px rgba(168, 255, 0, .4);
+            margin: 8px 0 4px;
+            animation: pop .6s cubic-bezier(.2, 1.6, .4, 1);
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(.3);
+                opacity: 0
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        .badge {
+            font-size: .85rem;
+            color: #b8d0ff;
+            letter-spacing: 2px;
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 240, 255, .4);
+            background: rgba(0, 240, 255, .08);
+            margin-bottom: 18px;
+        }
+
+        .level-banner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(.5);
+            z-index: 25;
+            pointer-events: none;
+            opacity: 0;
+            text-align: center;
+            transition: opacity .35s ease, transform .35s cubic-bezier(.2, 1.6, .4, 1);
+        }
+
+        .level-banner.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .level-banner .lv-num {
+            font-size: clamp(3rem, 12vw, 6rem);
+            font-weight: 900;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, #ffd700, #ff00e6, #00f0ff, #ffd700);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradShift 2s linear infinite;
+            text-shadow: 0 0 60px rgba(255, 215, 0, .6);
+            filter: drop-shadow(0 0 20px rgba(255, 0, 230, .8));
+        }
+
+        .level-banner .lv-name {
+            font-size: clamp(.9rem, 3vw, 1.3rem);
+            color: #fff;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 6px;
+            text-shadow: 0 0 20px var(--neon1);
+        }
+
+        .toast {
+            position: absolute;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-30px);
+            z-index: 24;
+            pointer-events: none;
+            padding: 9px 22px;
+            border-radius: 14px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            font-size: .95rem;
+            background: rgba(10, 0, 30, .85);
+            border: 1px solid var(--neon3);
+            box-shadow: 0 0 25px rgba(168, 255, 0, .5);
+            color: var(--neon3);
+            opacity: 0;
+            transition: opacity .3s ease, transform .3s ease;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media(max-width:520px) {
+            .stats {
+                gap: 6px;
+            }
+
+            .stat {
+                padding: 4px 8px;
+                font-size: .78rem;
+            }
+
+            .logo {
+                font-size: .8rem;
+                letter-spacing: 1px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+
+    <div class="game-wrap" id="gameWrap">
+        <div class="hud">
+            <div class="logo">✦ КОСМО РЕЙНДЖЕР</div>
+            <div class="stats">
+                <div class="stat level">🏆 <span class="val" id="level">1</span></div>
+                <div class="stat">⭐ <span class="val" id="score">0</span></div>
+                <div class="stat lives">❤️ <span class="val" id="lives">3</span></div>
+            </div>
+            <div class="level-bar">
+                <div class="level-bar-fill" id="levelBar"></div>
+            </div>
+        </div>
+
+        <div class="playfield">
+            <canvas id="game"></canvas>
+            <div class="flash" id="flash"></div>
+            <div class="level-banner" id="levelBanner">
+                <div class="lv-num" id="lvNum">УРОВЕНЬ 2</div>
+                <div class="lv-name" id="lvName">Туманность</div>
+            </div>
+            <div class="toast" id="toast"></div>
+
+            <div class="overlay" id="startScreen">
+                <div class="title">КОСМИЧЕСКИЙ<br>РЕЙНДЖЕР</div>
+                <div class="subtitle">
+                    Лови падающие <em>звёзды</em> ✦ и уклоняйся от <em>метеоритов</em> ☄️.<br>
+                    Собирай <em>бонусы</em> 💎 — щиты, замедление и жизни!<br>
+                    <small>Каждые 100 очков — новый уровень сложности</small>
+                </div>
+                <button class="btn" id="startBtn">Начать игру</button>
+                <div class="hint">Управление: <b>мышь</b> / <b>← →</b> / <b>палец</b></div>
+            </div>
+
+            <div class="overlay hidden" id="endScreen">
+                <div class="badge">ИГРА ОКОНЧЕНА</div>
+                <div class="subtitle" style="margin-bottom:0">Твой результат</div>
+                <div class="final-score" id="finalScore">0</div>
+                <div class="subtitle" id="rankText" style="margin-top:6px"></div>
+                <button class="btn" id="restartBtn">Играть снова</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ============================================================
+           КОСМИЧЕСКИЙ РЕЙНДЖЕР — с системой уровней
+           ============================================================ */
+        const canvas = document.getElementById('game');
+        const ctx = canvas.getContext('2d');
+        const playfield = canvas.parentElement;
+
+        const scoreEl = document.getElementById('score');
+        const livesEl = document.getElementById('lives');
+        const levelEl = document.getElementById('level');
+        const levelBar = document.getElementById('levelBar');
+        const finalScoreEl = document.getElementById('finalScore');
+        const rankText = document.getElementById('rankText');
+        const startScreen = document.getElementById('startScreen');
+        const endScreen = document.getElementById('endScreen');
+        const startBtn = document.getElementById('startBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const flash = document.getElementById('flash');
+        const levelBanner = document.getElementById('levelBanner');
+        const lvNum = document.getElementById('lvNum');
+        const lvName = document.getElementById('lvName');
+        const toast = document.getElementById('toast');
+        const gameWrap = document.getElementById('gameWrap');
+
+        let W = 0, H = 0, DPR = window.devicePixelRatio || 1;
+
+        function resize() {
+            const rect = playfield.getBoundingClientRect();
+            W = rect.width;
+            H = rect.height;
+            canvas.width = W * DPR;
+            canvas.height = H * DPR;
+            canvas.style.width = W + 'px';
+            canvas.style.height = H + 'px';
+            ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        /* ---------- АУДИО ---------- */
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        }
+        function beep(freq, dur, type = 'sine', vol = .08) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + dur);
+        }
+
+        /* ---------- КОНФИГ УРОВНЕЙ ---------- */
+        const LEVELS = [
+            { name: 'Старт', speed: 120, spawn: 0.55, starChance: 0.72, bg: ['#12002e', '#001a3d'], accent: '#00f0ff' },
+            { name: 'Туманность', speed: 150, spawn: 0.48, starChance: 0.66, bg: ['#20003a', '#002a5d'], accent: '#a8ff00' },
+            { name: 'Пояс астероидов', speed: 180, spawn: 0.42, starChance: 0.60, bg: ['#2a0025', '#003a5a'], accent: '#ffd700' },
+            { name: 'Красный гигант', speed: 210, spawn: 0.38, starChance: 0.55, bg: ['#3a0010', '#001a2a'], accent: '#ff6b00' },
+            { name: 'Пульсар', speed: 240, spawn: 0.33, starChance: 0.50, bg: ['#2a0035', '#0a0040'], accent: '#ff00e6' },
+            { name: 'Чёрная дыра', speed: 270, spawn: 0.29, starChance: 0.45, bg: ['#0a0000', '#200030'], accent: '#ff00ff' },
+            { name: 'Сверхновая', speed: 300, spawn: 0.25, starChance: 0.40, bg: ['#3a0a00', '#1a0020'], accent: '#ff3300' },
+            { name: 'Гиперпрыжок', speed: 330, spawn: 0.22, starChance: 0.35, bg: ['#001a3a', '#1a0030'], accent: '#00ffaa' },
+            { name: 'Квантовый предел', speed: 360, spawn: 0.19, starChance: 0.30, bg: ['#0a0a2a', '#2a0a3a'], accent: '#ffffff' },
+            { name: 'Бесконечность', speed: 400, spawn: 0.16, starChance: 0.28, bg: ['#000000', '#1a003a'], accent: '#ffd700' }
+        ];
+        const SCORE_PER_LEVEL = 100;
+
+        /* ---------- СОСТОЯНИЕ ---------- */
+        const state = {
+            running: false,
+            score: 0,
+            lives: 3,
+            level: 1,
+            time: 0,
+            spawnTimer: 0,
+            spawnInterval: 0.55,
+            speed: 120,
+            player: { x: 0, y: 0, targetX: 0, r: 22, vx: 0, shield: 0 },
+            items: [],
+            particles: [],
+            keys: { left: false, right: false },
+            shake: 0,
+            lastTime: 0,
+            slowmo: 0,
+            accent: '#00f0ff'
+        };
+
+        /* ---------- ПАРТИКЛЫ ---------- */
+        function spawnParticles(x, y, color, count = 14, speed = 180) {
+            for (let i = 0; i < count; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const s = Math.random() * speed + 40;
+                state.particles.push({
+                    x, y,
+                    vx: Math.cos(a) * s,
+                    vy: Math.sin(a) * s,
+                    life: 1,
+                    decay: 0.9 + Math.random() * 1.2,
+                    size: 1.5 + Math.random() * 3,
+                    color
+                });
+            }
+        }
+
+        /* ---------- ИГРОК ---------- */
+        function resetPlayer() {
+            state.player.x = W / 2;
+            state.player.targetX = W / 2;
+            state.player.y = H - 70;
+            state.player.shield = 0;
+        }
+        function movePlayer(dt) {
+            const p = state.player;
+            const speed = 520;
+            if (state.keys.left) p.targetX -= speed * dt;
+            if (state.keys.right) p.targetX += speed * dt;
+
+            const dx = p.targetX - p.x;
+            p.vx = dx * 12;
+            p.x += p.vx * dt;
+
+            const minX = p.r + 8, maxX = W - p.r - 8;
+            if (p.x < minX) { p.x = minX; p.targetX = minX; }
+            if (p.x > maxX) { p.x = maxX; p.targetX = maxX; }
+            p.y = H - 70;
+        }
+
+        /* ---------- СПАВН ---------- */
+        function spawnItem() {
+            const cfg = LEVELS[Math.min(state.level - 1, LEVELS.length - 1)];
+
+            if (state.level >= 2 && Math.random() < 0.08) {
+                const kinds = ['shield', 'slow', 'life'];
+                spawnBonus(kinds[Math.floor(Math.random() * kinds.length)]);
+                return;
+            }
+
+            const isStar = Math.random() < cfg.starChance;
+            const r = isStar ? 13 : 17;
+            const x = r + 10 + Math.random() * (W - 2 * r - 20);
+            state.items.push({
+                x, y: -30, r,
+                type: isStar ? 'star' : 'meteor',
+                angle: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - .5) * 4,
+                speed: state.speed * (0.8 + Math.random() * 0.5),
+                wobble: Math.random() * Math.PI * 2
+            });
+        }
+
+        function spawnBonus(kind) {
+            const r = 16;
+            const x = r + 10 + Math.random() * (W - 2 * r - 20);
+            state.items.push({
+                x, y: -30, r,
+                type: 'bonus',
+                bonusKind: kind,
+                angle: 0,
+                rotSpeed: 2,
+                speed: state.speed * 0.85,
+                wobble: 0
+            });
+        }
+
+        /* ---------- УРОВНИ ---------- */
+        function updateLevel() {
+            const newLevel = Math.min(LEVELS.length, Math.floor(state.score / SCORE_PER_LEVEL) + 1);
+            if (newLevel > state.level) {
+                state.level = newLevel;
+                applyLevelConfig();
+                levelEl.textContent = state.level;
+                showLevelBanner();
+                beep(660, 0.15, 'sine', .07);
+                setTimeout(() => beep(880, 0.15, 'sine', .07), 120);
+                setTimeout(() => beep(1320, 0.25, 'sine', .08), 240);
+                flash.classList.add('active');
+                setTimeout(() => flash.classList.remove('active'), 200);
+                state.items = state.items.filter(it => it.type !== 'meteor');
+            }
+            const inLevel = (state.score % SCORE_PER_LEVEL) / SCORE_PER_LEVEL * 100;
+            levelBar.style.width = inLevel + '%';
+        }
+
+        function applyLevelConfig() {
+            const cfg = LEVELS[Math.min(state.level - 1, LEVELS.length - 1)];
+            state.speed = cfg.speed;
+            state.spawnInterval = cfg.spawn;
+            state.accent = cfg.accent;
+
+            document.body.style.background =
+                `radial-gradient(ellipse at 50% 0%, ${cfg.bg[0]} 0%, #05010f 55%, ${cfg.bg[1]} 100%)`;
+            gameWrap.style.borderColor = cfg.accent + '55';
+            gameWrap.style.boxShadow =
+                `0 0 40px ${cfg.accent}40, 0 0 80px ${cfg.accent}20, inset 0 0 60px ${cfg.accent}10`;
+        }
+
+        function showLevelBanner() {
+            const cfg = LEVELS[Math.min(state.level - 1, LEVELS.length - 1)];
+            lvNum.textContent = 'УРОВЕНЬ ' + state.level;
+            lvName.textContent = cfg.name;
+            levelBanner.classList.add('show');
+            clearTimeout(showLevelBanner._t);
+            showLevelBanner._t = setTimeout(() => levelBanner.classList.remove('show'), 1600);
+        }
+
+        /* ---------- ТОСТ ---------- */
+        function showToast(text, color = '#a8ff00') {
+            toast.textContent = text;
+            toast.style.color = color;
+            toast.style.borderColor = color;
+            toast.style.boxShadow = `0 0 25px ${color}80`;
+            toast.classList.add('show');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => toast.classList.remove('show'), 1400);
+        }
+
+        /* ---------- ОБНОВЛЕНИЕ ---------- */
+        function update(dt) {
+            if (state.slowmo > 0) {
+                state.slowmo -= dt;
+                dt *= 0.5;
+            }
+
+            state.time += dt;
+            updateLevel();
+
+            state.spawnTimer -= dt;
+            if (state.spawnTimer <= 0) {
+                spawnItem();
+                state.spawnTimer = state.spawnInterval * (0.7 + Math.random() * 0.6);
+            }
+
+            movePlayer(dt);
+
+            for (let i = state.items.length - 1; i >= 0; i--) {
+                const it = state.items[i];
+                it.y += it.speed * dt;
+                it.angle += it.rotSpeed * dt;
+                it.wobble += dt * 3;
+
+                const p = state.player;
+                const dx = it.x - p.x;
+                const dy = it.y - p.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < p.r + it.r - 4) {
+                    if (it.type === 'star') {
+                        state.score += 10;
+                        scoreEl.textContent = state.score;
+                        spawnParticles(it.x, it.y, '#a8ff00', 16, 220);
+                        beep(880, 0.12, 'sine', .07);
+                        beep(1320, 0.10, 'triangle', .05);
+                    } else if (it.type === 'meteor') {
+                        if (p.shield > 0) {
+                            p.shield--;
+                            spawnParticles(it.x, it.y, '#00f0ff', 26, 300);
+                            showToast('🛡️ Щит поглотил удар!', '#00f0ff');
+                            beep(440, 0.2, 'triangle', .08);
+                        } else {
+                            state.lives--;
+                            livesEl.textContent = Math.max(0, state.lives);
+                            spawnParticles(it.x, it.y, '#ff00e6', 26, 300);
+                            state.shake = 14;
+                            triggerFlash();
+                            beep(110, 0.30, 'sawtooth', .12);
+                            if (state.lives <= 0) gameOver();
+                        }
+                    } else if (it.type === 'bonus') {
+                        handleBonus(it);
+                    }
+                    state.items.splice(i, 1);
+                    continue;
+                }
+
+                if (it.y - it.r > H + 20) state.items.splice(i, 1);
+            }
+
+            for (let i = state.particles.length - 1; i >= 0; i--) {
+                const pt = state.particles[i];
+                pt.x += pt.vx * dt;
+                pt.y += pt.vy * dt;
+                pt.vx *= 0.96;
+                pt.vy *= 0.96;
+                pt.life -= pt.decay * dt;
+                if (pt.life <= 0) state.particles.splice(i, 1);
+            }
+
+            if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 40);
+        }
+
+        function handleBonus(it) {
+            const p = state.player;
+            if (it.bonusKind === 'shield') {
+                p.shield = Math.min(2, p.shield + 1);
+                spawnParticles(it.x, it.y, '#00f0ff', 24, 260);
+                showToast('🛡️ Щит +1', '#00f0ff');
+                beep(660, 0.15, 'sine', .07);
+            } else if (it.bonusKind === 'slow') {
+                state.slowmo = 4;
+                spawnParticles(it.x, it.y, '#ffd700', 24, 260);
+                showToast('⏱️ Замедление 4с', '#ffd700');
+                beep(440, 0.2, 'triangle', .08);
+            } else if (it.bonusKind === 'life') {
+                if (state.lives < 5) {
+                    state.lives++;
+                    livesEl.textContent = state.lives;
+                }
+                spawnParticles(it.x, it.y, '#ff00e6', 24, 260);
+                showToast('❤️ +1 жизнь', '#ff00e6');
+                beep(880, 0.2, 'sine', .09);
+            }
+        }
+
+        function triggerFlash() {
+            flash.classList.add('active');
+            setTimeout(() => flash.classList.remove('active'), 120);
+        }
+
+        /* ---------- ОТРИСОВКА ---------- */
+        function drawStar(cx, cy, r, rot, color, glow) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(rot);
+            ctx.beginPath();
+            const spikes = 5;
+            const outer = r;
+            const inner = r * 0.45;
+            for (let i = 0; i < spikes * 2; i++) {
+                const rad = (i % 2 === 0) ? outer : inner;
+                const a = (i * Math.PI) / spikes;
+                const x = Math.cos(a) * rad;
+                const y = Math.sin(a) * rad;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.shadowColor = glow;
+            ctx.shadowBlur = 22;
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.beginPath();
+            ctx.arc(-r * 0.25, -r * 0.25, r * 0.22, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,.7)';
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawMeteor(cx, cy, r, rot) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(rot);
+            const grad = ctx.createLinearGradient(0, -r * 3, 0, 0);
+            grad.addColorStop(0, 'rgba(255,0,230,0)');
+            grad.addColorStop(1, 'rgba(255,0,230,.55)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(-r * 0.7, 0);
+            ctx.lineTo(0, -r * 3.2);
+            ctx.lineTo(r * 0.7, 0);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            for (let i = 0; i < 10; i++) {
+                const a = (i / 10) * Math.PI * 2;
+                const rr = r * (0.82 + Math.sin(i * 2.7) * 0.18);
+                const x = Math.cos(a) * rr;
+                const y = Math.sin(a) * rr;
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.shadowColor = '#ff00e6';
+            ctx.shadowBlur = 26;
+            const g2 = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.2, 0, 0, r);
+            g2.addColorStop(0, '#ff9df5');
+            g2.addColorStop(0.5, '#ff00e6');
+            g2.addColorStop(1, '#7a0070');
+            ctx.fillStyle = g2;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            ctx.fillStyle = 'rgba(0,0,0,.3)';
+            ctx.beginPath(); ctx.arc(-r * 0.3, -r * 0.1, r * 0.18, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(r * 0.25, r * 0.2, r * 0.14, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+        }
+
+        function drawBonus(cx, cy, r, kind, rot) {
+            const colors = { shield: '#00f0ff', slow: '#ffd700', life: '#ff00e6' };
+            const icons = { shield: '🛡', slow: '⏱', life: '❤' };
+            const color = colors[kind];
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(rot);
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 24;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
+                const x = Math.cos(a) * r;
+                const y = Math.sin(a) * r;
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = 'rgba(0,0,0,.35)';
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fff';
+            ctx.font = `bold ${Math.floor(r * 0.9)}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(icons[kind], 0, 1);
+            ctx.restore();
+        }
+
+        function drawPlayer() {
+            const p = state.player;
+            const bob = Math.sin(state.time * 4) * 3;
+            const y = p.y + bob;
+
+            ctx.save();
+            const glow = ctx.createRadialGradient(p.x, y, 0, p.x, y, p.r * 2.6);
+            glow.addColorStop(0, 'rgba(0,240,255,.45)');
+            glow.addColorStop(1, 'rgba(0,240,255,0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(p.x, y, p.r * 2.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(p.x, y);
+            const flameLen = p.r * (1.4 + Math.sin(state.time * 22) * 0.35);
+            const fg = ctx.createLinearGradient(0, p.r * 0.6, 0, p.r + flameLen);
+            fg.addColorStop(0, '#a8ff00');
+            fg.addColorStop(0.5, '#00f0ff');
+            fg.addColorStop(1, 'rgba(0,240,255,0)');
+            ctx.fillStyle = fg;
+            ctx.beginPath();
+            ctx.moveTo(-p.r * 0.45, p.r * 0.6);
+            ctx.lineTo(0, p.r + flameLen);
+            ctx.lineTo(p.r * 0.45, p.r * 0.6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(p.x, y);
+            ctx.shadowColor = '#00f0ff';
+            ctx.shadowBlur = 24;
+            const bodyGrad = ctx.createLinearGradient(0, -p.r, 0, p.r);
+            bodyGrad.addColorStop(0, '#e6ffff');
+            bodyGrad.addColorStop(0.5, '#00f0ff');
+            bodyGrad.addColorStop(1, '#0066aa');
+            ctx.fillStyle = bodyGrad;
+            ctx.beginPath();
+            ctx.moveTo(0, -p.r * 1.25);
+            ctx.lineTo(p.r * 0.85, p.r * 0.7);
+            ctx.lineTo(p.r * 0.35, p.r * 0.35);
+            ctx.lineTo(-p.r * 0.35, p.r * 0.35);
+            ctx.lineTo(-p.r * 0.85, p.r * 0.7);
+            ctx.closePath();
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            ctx.beginPath();
+            ctx.arc(0, -p.r * 0.15, p.r * 0.32, 0, Math.PI * 2);
+            ctx.fillStyle = '#ff00e6';
+            ctx.shadowColor = '#ff00e6';
+            ctx.shadowBlur = 16;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.beginPath();
+            ctx.arc(-p.r * 0.1, -p.r * 0.24, p.r * 0.1, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,.85)';
+            ctx.fill();
+            ctx.restore();
+
+            if (p.shield > 0) {
+                for (let i = 0; i < p.shield; i++) {
+                    ctx.save();
+                    ctx.strokeStyle = '#00f0ff';
+                    ctx.shadowColor = '#00f0ff';
+                    ctx.shadowBlur = 18;
+                    ctx.lineWidth = 2;
+                    ctx.globalAlpha = 0.65 - i * 0.18;
+                    const pulse = Math.sin(state.time * 3 + i) * 3;
+                    ctx.beginPath();
+                    ctx.arc(p.x, y, p.r * 1.5 + i * 8 + pulse, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, W, H);
+
+            ctx.save();
+            if (state.shake > 0) {
+                ctx.translate(
+                    (Math.random() - .5) * state.shake,
+                    (Math.random() - .5) * state.shake
+                );
+            }
+
+            ctx.save();
+            ctx.globalAlpha = 0.08;
+            ctx.strokeStyle = state.accent;
+            ctx.lineWidth = 1;
+            const horizon = H * 0.35;
+            for (let i = 0; i < 8; i++) {
+                const y = horizon + (i / 8) * (H - horizon);
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+            }
+            for (let i = -4; i <= 4; i++) {
+                ctx.beginPath();
+                ctx.moveTo(W / 2 + i * 40, horizon);
+                ctx.lineTo(W / 2 + i * 180, H);
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            for (const pt of state.particles) {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, pt.life);
+                ctx.fillStyle = pt.color;
+                ctx.shadowColor = pt.color;
+                ctx.shadowBlur = 12;
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, pt.size * pt.life, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            for (const it of state.items) {
+                if (it.type === 'star') {
+                    drawStar(it.x, it.y, it.r, it.angle, '#a8ff00', '#a8ff00');
+                } else if (it.type === 'meteor') {
+                    drawMeteor(it.x, it.y, it.r, it.angle);
+                } else if (it.type === 'bonus') {
+                    drawBonus(it.x, it.y, it.r, it.bonusKind, it.angle);
+                }
+            }
+
+            drawPlayer();
+
+            ctx.restore();
+        }
+
+        /* ---------- ИГРОВОЙ ЦИКЛ ---------- */
+        function loop(t) {
+            if (!state.lastTime) state.lastTime = t;
+            let dt = (t - state.lastTime) / 1000;
+            state.lastTime = t;
+            if (dt > 0.05) dt = 0.05;
+
+            if (state.running) {
+                update(dt);
+            }
+            render();
+            requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+
+        /* ---------- СТАРТ / КОНЕЦ ---------- */
+        function startGame() {
+            initAudio();
+            state.running = true;
+            state.score = 0;
+            state.lives = 3;
+            state.level = 1;
+            state.time = 0;
+            state.spawnTimer = 0.6;
+            state.spawnInterval = 0.55;
+            state.speed = 120;
+            state.items = [];
+            state.particles = [];
+            state.shake = 0;
+            state.slowmo = 0;
+            state.keys.left = state.keys.right = false;
+            scoreEl.textContent = '0';
+            livesEl.textContent = '3';
+            levelEl.textContent = '1';
+            levelBar.style.width = '0%';
+            resetPlayer();
+            applyLevelConfig();
+            startScreen.classList.add('hidden');
+            endScreen.classList.add('hidden');
+            beep(440, 0.08, 'sine', .06);
+            setTimeout(() => beep(660, 0.08, 'sine', .06), 90);
+            setTimeout(() => beep(880, 0.14, 'sine', .06), 180);
+        }
+
+        function gameOver() {
+            state.running = false;
+            finalScoreEl.textContent = state.score;
+            let rank = 'Космический стажёр';
+            if (state.score >= 100) rank = 'Опытный пилот 🚀';
+            if (state.score >= 250) rank = 'Мастер звёзд ✨';
+            if (state.score >= 500) rank = 'Легенда галактики 🌌';
+            if (state.score >= 900) rank = 'Повелитель космоса 👑';
+            rankText.textContent = rank;
+            endScreen.classList.remove('hidden');
+            beep(220, 0.4, 'sawtooth', .1);
+        }
+
+        /* ---------- УПРАВЛЕНИЕ ---------- */
+        playfield.addEventListener('mousemove', e => {
+            if (!state.running) return;
+            const rect = playfield.getBoundingClientRect();
+            state.player.targetX = e.clientX - rect.left;
+        });
+
+        playfield.addEventListener('touchmove', e => {
+            if (!state.running) return;
+            e.preventDefault();
+            const rect = playfield.getBoundingClientRect();
+            const touch = e.touches[0];
+            state.player.targetX = touch.clientX - rect.left;
+        }, { passive: false });
+
+        playfield.addEventListener('touchstart', e => {
+            if (!state.running) return;
+            const rect = playfield.getBoundingClientRect();
+            const touch = e.touches[0];
+            state.player.targetX = touch.clientX - rect.left;
+        }, { passive: true });
+
+        window.addEventListener('keydown', e => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') state.keys.left = true;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') state.keys.right = true;
+            if (e.key === ' ' && !state.running) {
+                if (!startScreen.classList.contains('hidden')) startGame();
+                else if (!endScreen.classList.contains('hidden')) startGame();
+            }
+        });
+        window.addEventListener('keyup', e => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') state.keys.left = false;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') state.keys.right = false;
+        });
+
+        startBtn.addEventListener('click', startGame);
+        restartBtn.addEventListener('click', startGame);
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) state.lastTime = 0;
+        });
+    </script>
+</body>
+
+</html>
